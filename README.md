@@ -2,31 +2,6 @@
 
 Personal portfolio site, built with [Astro](https://astro.build) + [Tailwind CSS](https://tailwindcss.com).
 
-## Class assignment: Build Your Personal Website
-
-Live at **https://josephakintunde.com**. The Favorites page and its comments are at
-**https://josephakintunde.com/favorites**.
-
-| Requirement | Where it is |
-| --- | --- |
-| Home page: name, profile picture, short bio | `src/pages/index.astro`, with the photo in `public/joseph.jpg` and the text in `src/data/site.ts` |
-| About Me: interests, hobbies, background | The home page's bio, Experience, Education, Leadership and Interests sections |
-| Favorites, each with a description and links | `src/pages/favorites.astro`, filled in from `src/data/favorites.ts` |
-| Leave a Comment | The form is `src/components/Comments.tsx`. The server saves each comment and the page shows it at once; every later visit renders the comments from the database. |
-| HTML document | `src/layouts/Layout.astro` (the `<html>`, `<head>` and `<body>` shared by every page), `src/pages/index.astro` and `src/pages/favorites.astro`. Astro pages are HTML templates; `npm run build` turns them into plain HTML. |
-| CSS styling file | `src/styles/favorites.css` (plain CSS for the Favorites page and comments) and `src/styles/global.css` (the site's colours and fonts, in light and dark mode) |
-| Node.js server code | `src/pages/api/comments.ts`: `GET /api/comments` lists comments, and `POST /api/comments` checks a new one (`src/lib/comments.ts`) and saves it. It runs as a Node.js 24 function on Vercel. |
-| React (extra) | `src/components/Comments.tsx`, the comment form and list. React loads only on the Favorites page. |
-| Contact form with MongoDB storage (extra) | `src/lib/mongodb.ts`: MongoDB Atlas, connected to the Vercel project through the Vercel Marketplace, which sets `MONGODB_URI`. Production comments are in the `portfolio` database; preview deployments use `portfolio-preview`. |
-
-To run the comment form locally against the database, copy the connection string from MongoDB
-Atlas into `.env.local` as `MONGODB_URI`. Without it the page works and says comments aren't
-available. Vercel marks the variable as sensitive, so `vercel env pull` doesn't download it.
-
-**Removing it after the assignment:** revert the commit that added it (`git log --oneline`; its
-message starts "Class assignment"), then remove the MongoDB Atlas integration in the Vercel
-project's Storage settings.
-
 ## Project structure
 
 ```text
