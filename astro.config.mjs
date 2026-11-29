@@ -7,11 +7,14 @@ import sitemap from '@astrojs/sitemap';
 
 import vercel from '@astrojs/vercel';
 
+import react from '@astrojs/react';
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://josephakintunde.com',
 
-  // Every page stays static; the adapter only turns src/pages/api/visit.ts into a Vercel Function.
+  // Every page stays static except /favorites, which is rendered on each visit for its comments. The
+  // adapter turns that page and src/pages/api/* into Vercel Functions.
   adapter: vercel(),
 
   // The site is one page now; the old pages' links still land in the right place.
@@ -26,5 +29,5 @@ export default defineConfig({
     plugins: [tailwindcss()]
   },
 
-  integrations: [sitemap()]
+  integrations: [sitemap(), react()]
 });
